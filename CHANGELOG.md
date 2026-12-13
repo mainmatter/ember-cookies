@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-13)
+
+* ember-cookies 1.5.0 (minor)
+
+#### :rocket: Enhancement
+* `ember-cookies`
+  * [#1216](https://github.com/mainmatter/ember-cookies/pull/1216) internals: Stop using @ember/utils ([@aklkv](https://github.com/aklkv))
+
+#### Committers: 1
+- Alexey Kulakov ([@aklkv](https://github.com/aklkv))
+
 
 ## Release (2025-11-08)
 
