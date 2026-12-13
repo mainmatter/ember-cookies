@@ -2,16 +2,17 @@
   "solution": {
     "ember-cookies": {
       "impact": "minor",
-      "oldVersion": "1.3.0",
-      "newVersion": "1.4.1",
-      "pkgJSONPath": "./packages/ember-cookies/package.json",
+      "oldVersion": "1.4.1",
+      "newVersion": "1.5.0",
+      "tagName": "latest",
       "constraints": [
         {
           "impact": "minor",
           "reason": "Appears in changelog section :rocket: Enhancement"
         }
-      ]
+      ],
+      "pkgJSONPath": "./packages/ember-cookies/package.json"
     }
   },
-  "description": "## Release (2025-11-08)\n\nember-cookies 1.4.0 (minor)\n\n#### :rocket: Enhancement\n* `ember-cookies`\n * [#1009](https://github.com/mainmatter/ember-cookies/pull/1009) chore(deps): update dependency ember-source to v6. Add peerDependency on >= 6.0 ([@BobrImperator](https://github.com/BobrImperator))\n"
+  "description": "## Release (2026-12-13)\n\n* ember-cookies 1.5.0 (minor)\n\n#### :rocket: Enhancement\n* `ember-cookies`\n  * [#1216](https://github.com/mainmatter/ember-cookies/pull/1216) internals: Stop using @ember/utils ([@aklkv](https://github.com/aklkv))\n\n#### Committers: 1\n- Alexey Kulakov ([@aklkv](https://github.com/aklkv))\n"
 }
