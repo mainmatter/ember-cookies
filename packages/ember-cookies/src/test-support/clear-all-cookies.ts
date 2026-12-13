@@ -1,5 +1,4 @@
 import { assert } from '@ember/debug';
-import { isEmpty } from '@ember/utils';
 import { serializeCookie } from '../utils/serialize-cookie.ts';
 import type { WriteOptions } from '../services/cookies.ts';
 
@@ -7,7 +6,7 @@ export default function clearAllCookies(options: WriteOptions = {}) {
   assert('Cookies cannot be set to be HTTP-only from a browser!', !options.httpOnly);
   assert(
     'Expires, Max-Age, and raw options cannot be set when clearing cookies',
-    isEmpty(options.expires) && isEmpty(options.maxAge) && isEmpty(options.raw)
+    !options.expires && options.maxAge == null && options.raw == null
   );
   options = Object.assign({}, options, {
     expires: new Date(0),
