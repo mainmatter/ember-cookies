@@ -2,6 +2,17 @@
 
 ## Release (2026-12-13)
 
+
+
+#### :bug: Bug Fix
+* [#1223](https://github.com/mainmatter/ember-cookies/pull/1223) chore: bump release-plan for OIDC support ([@BobrImperator](https://github.com/BobrImperator))
+* [#1222](https://github.com/mainmatter/ember-cookies/pull/1222) Revert "chore: bump release-plan for OIDC support" ([@BobrImperator](https://github.com/BobrImperator))
+
+#### Committers: 1
+- Bartlomiej Dudzik ([@BobrImperator](https://github.com/BobrImperator))
+
+## Release (2026-12-13)
+
 * ember-cookies 1.5.0 (minor)
 
 #### :rocket: Enhancement
