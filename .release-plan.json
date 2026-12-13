@@ -3,7 +3,7 @@
     "ember-cookies": {
       "impact": "minor",
       "oldVersion": "1.4.1",
-      "newVersion": "1.5.0",
+      "newVersion": "1.5.1",
       "tagName": "latest",
       "constraints": [
         {
