@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "private": true,
-  "repository": "https://github.com/simplabs/ember-cookies",
+  "repository": "https://github.com/mainmatter/ember-cookies",
   "license": "MIT",
   "workspaces": [
     "packages/*"

@@ -1,4 +1,4 @@
-![CI](https://github.com/simplabs/ember-cookies/workflows/CI/badge.svg)
+![CI](https://github.com/mainmatter/ember-cookies/workflows/CI/badge.svg)
 
 # ember-cookies
 
@@ -125,7 +125,7 @@ module('Unit | Some Module', function (hooks) {
 
 `ember-cookies` is developed by and &copy;
 [Mainmatter GmbH](http://mainmatter.com) and contributors. It is released under the
-[MIT License](https://github.com/simplabs/ember-simple-auth/blob/master/LICENSE).
+[MIT License](https://github.com/mainmatter/ember-simple-auth/blob/master/LICENSE).
 
 `ember-cookies` is not an official part of [Ember.js](http://emberjs.com) and
 is not maintained by the Ember.js Core Team.
