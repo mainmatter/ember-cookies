@@ -702,6 +702,20 @@ module('CookiesService', function (hooks) {
         this.cookies.write(COOKIE_NAME, 'test', { expires: date });
       });
 
+      test('sets the expiration time for a date from another realm', function (assert) {
+        assert.expect(1);
+        let iframe = document.createElement('iframe');
+        document.querySelector('#ember-testing').append(iframe);
+        let date = new iframe.contentWindow.Date();
+
+        this.fakeFastBoot.response.headers.append = function (_headerName, headerValue) {
+          assert.strictEqual(headerValue, `${COOKIE_NAME}=test; expires=${date.toUTCString()}`);
+        };
+
+        this.cookies.write(COOKIE_NAME, 'test', { expires: date });
+        iframe.remove();
+      });
+
       test('sets the max age', function (assert) {
         assert.expect(2);
         let maxAge = 10;
@@ -712,6 +726,16 @@ module('CookiesService', function (hooks) {
         };
 
         this.cookies.write(COOKIE_NAME, 'test', { maxAge });
+      });
+
+      test('sets a max age of 0', function (assert) {
+        assert.expect(1);
+
+        this.fakeFastBoot.response.headers.append = function (_headerName, headerValue) {
+          assert.strictEqual(headerValue, `${COOKIE_NAME}=test; max-age=0`);
+        };
+
+        this.cookies.write(COOKIE_NAME, 'test', { maxAge: 0 });
       });
 
       test('sets the secure flag', function (assert) {

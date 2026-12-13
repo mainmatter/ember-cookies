@@ -1,7 +1,7 @@
-import { isNone, isPresent, isEmpty } from '@ember/utils';
 import { assert } from '@ember/debug';
 import { getOwner } from '@ember/application';
 import Service from '@ember/service';
+import { isEmpty } from '../utils/is-empty.ts';
 import { serializeCookie } from '../utils/serialize-cookie.ts';
 
 const DEFAULTS = { raw: false };
@@ -67,10 +67,8 @@ export default class CookiesService extends Service {
 
     return filtered.reduce(
       (acc, cookie) => {
-        if (!isEmpty(cookie)) {
-          let [key, value] = cookie;
-          acc[key.trim()] = (value || '').trim();
-        }
+        let [key, value] = cookie;
+        acc[key.trim()] = (value || '').trim();
         return acc;
       },
       {} as Record<string, string>
@@ -257,7 +255,7 @@ export default class CookiesService extends Service {
   }
 
   _encodeValue(value: string | undefined, raw?: boolean) {
-    if (isNone(value)) {
+    if (value === null || value === undefined) {
       return '';
     } else if (raw) {
       return value;
@@ -267,7 +265,7 @@ export default class CookiesService extends Service {
   }
 
   _decodeValue(value: string | undefined, raw?: boolean) {
-    if (isNone(value) || raw) {
+    if (value === null || value === undefined || raw) {
       return value;
     } else {
       return decodeURIComponent(value);
@@ -280,7 +278,7 @@ export default class CookiesService extends Service {
         let separatorIndex = c.indexOf('=');
         return [c.substring(0, separatorIndex), c.substring(separatorIndex + 1)];
       })
-      .filter(c => c.length === 2 && isPresent(c[0]));
+      .filter(c => c.length === 2 && c[0].trim() !== '');
   }
 
   _serializeCookie(name: string, value: unknown, options: WriteOptions = {}) {

@@ -1,5 +1,5 @@
 import { assert } from '@ember/debug';
-import { isEmpty } from '@ember/utils';
+import { isEmpty } from '../utils/is-empty.ts';
 import { serializeCookie } from '../utils/serialize-cookie.ts';
 import type { WriteOptions } from '../services/cookies.ts';
 

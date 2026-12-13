@@ -1,4 +1,4 @@
-import { typeOf, isEmpty } from '@ember/utils';
+import { isEmpty } from './is-empty.ts';
 
 interface Options {
   maxAge?: number | string;
@@ -17,7 +17,7 @@ export const serializeCookie = (name: string, value: string | unknown, options: 
   if (!isEmpty(options.domain)) {
     cookie = `${cookie}; domain=${options.domain}`;
   }
-  if (options.expires && typeOf(options.expires) === 'date') {
+  if (options.expires && options.expires.toUTCString) {
     cookie = `${cookie}; expires=${options.expires.toUTCString()}`;
   }
   if (!isEmpty(options.maxAge)) {
