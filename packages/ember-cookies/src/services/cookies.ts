@@ -1,6 +1,7 @@
 import { assert } from '@ember/debug';
 import { getOwner } from '@ember/application';
 import Service from '@ember/service';
+import { isEmpty } from '../utils/is-empty.ts';
 import { serializeCookie } from '../utils/serialize-cookie.ts';
 
 const DEFAULTS = { raw: false };
@@ -103,7 +104,10 @@ export default class CookiesService extends Service {
     options = Object.assign({}, DEFAULTS, options || {});
     assert(
       'Domain, Expires, Max-Age, and Path options cannot be set when reading cookies',
-      !options.domain && !options.expires && options.maxAge == null && !options.path
+      isEmpty(options.domain) &&
+        isEmpty(options.expires) &&
+        isEmpty(options.maxAge) &&
+        isEmpty(options.path)
     );
 
     let all: Record<string, string | undefined> = {};
@@ -129,7 +133,7 @@ export default class CookiesService extends Service {
     );
     assert(
       'Cookies cannot be set with both maxAge and an explicit expiration time!',
-      !options.expires || options.maxAge == null
+      isEmpty(options.expires) || isEmpty(options.maxAge)
     );
 
     value = this._encodeValue(value as string, options.raw);
@@ -153,7 +157,7 @@ export default class CookiesService extends Service {
     options = Object.assign({}, options || {});
     assert(
       'Expires, Max-Age, and raw options cannot be set when clearing cookies',
-      !options.expires && options.maxAge == null && options.raw == null
+      isEmpty(options.expires) && isEmpty(options.maxAge) && isEmpty(options.raw)
     );
 
     options.expires = new Date('1970-01-01') as never;
@@ -251,7 +255,7 @@ export default class CookiesService extends Service {
   }
 
   _encodeValue(value: string | undefined, raw?: boolean) {
-    if (value == null) {
+    if (value === null || value === undefined) {
       return '';
     } else if (raw) {
       return value;
@@ -261,7 +265,7 @@ export default class CookiesService extends Service {
   }
 
   _decodeValue(value: string | undefined, raw?: boolean) {
-    if (value == null || raw) {
+    if (value === null || value === undefined || raw) {
       return value;
     } else {
       return decodeURIComponent(value);
