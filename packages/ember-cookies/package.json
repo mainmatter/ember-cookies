@@ -1,11 +1,11 @@
 {
   "name": "ember-cookies",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Cookies abstraction for Ember.js that works both in the browser as well as with Fastboot on the server.",
   "keywords": [
     "ember-addon"
   ],
-  "repository": "https://github.com/simplabs/ember-cookies",
+  "repository": "https://github.com/mainmatter/ember-cookies",
   "license": "MIT",
   "author": "",
   "exports": {

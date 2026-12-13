@@ -9,7 +9,7 @@
     "doc": "doc",
     "test": "tests"
   },
-  "repository": "https://github.com/simplabs/ember-cookies",
+  "repository": "https://github.com/mainmatter/ember-cookies",
   "scripts": {
     "build": "ember build",
     "lint": "pnpm lint:js && pnpm lint:types",
